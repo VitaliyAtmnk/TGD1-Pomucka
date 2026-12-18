@@ -1,0 +1,10 @@
+# Non-secret configuration (equivalent of the non-secret values in .env).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tgd1-config
+data:
+  POSTGRES_DB: tgd
+  POSTGRES_USER: tgd
+  # The SPA calls /api on its own origin (nginx proxies it), so CORS only matters for direct API access.
+  CORS_ORIGINS: '["http://localhost:8080", "http://tgd1.local"]'

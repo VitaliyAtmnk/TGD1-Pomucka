@@ -1,0 +1,25 @@
+# Kubernetes (minikube) deployment of the same three services as docker-compose.yml.
+#   kubectl apply -k k8s
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: tgd1
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: tgd1
+    includeSelectors: false
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - database.yaml
+  - backend.yaml
+  - frontend.yaml
+
+# Secrets are read from k8s/secrets.env (not in git) – copy secrets.env.example first.
+# The generated name gets a content hash, so changing a secret restarts the pods that use it.
+secretGenerator:
+  - name: tgd1-secrets
+    envs:
+      - secrets.env
