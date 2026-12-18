@@ -11,3 +11,4 @@ vitaliy*
 *_key
 *.pem
 .env
+k8s/secrets.env
