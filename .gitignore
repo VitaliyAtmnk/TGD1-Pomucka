@@ -13,3 +13,6 @@ __pycache__/
 vitaliy*
 *_key
 *.pem
+
+# minikube secrets
+k8s/secrets.env
